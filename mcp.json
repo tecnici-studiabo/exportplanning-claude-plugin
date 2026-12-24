@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "exportplanning": {
+      "type": "streamable-http",
+      "url": "https://v5.exportplanning.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "mixed",
+            "authorizationUrl": "https://v5.exportplanning.com/oauth/authorize/",
+            "tokenUrl": "https://v5.exportplanning.com/oauth/token/",
+            "client": {
+              "mode": "provided",
+              "clientId": "exportplanning-chatgpt",
+              "tokenEndpointAuthMethod": "none"
+            },
+            "baseScopes": ["mcp:read", "openid", "email"]
+          }
+        }
+      }
+    }
+  }
+}

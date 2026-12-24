@@ -1,0 +1,26 @@
+{
+  "name": "exportplanning",
+  "displayName": "ExportPlanning",
+  "version": "1.2.0",
+  "description": "Dati e analisi su commercio estero, mercati e paesi per pianificare l'export, direttamente nella tua chat. I dati liberi del portale ExportPlanning sono consultabili senza account; collegando il tuo account ExportPlanning puoi analizzare tutti i dataset a cui hai accesso.",
+  "author": {
+    "name": "Studiabo SRL",
+    "url": "https://v5.exportplanning.com/"
+  },
+  "homepage": "https://v5.exportplanning.com/",
+  "repository": "https://github.com/tecnici-studiabo/exportplanning-claude-plugin",
+  "license": "GPL-3.0-only",
+  "privacyPolicyUrl": "https://www.studiabo.it/PrivacyPlugin.html",
+  "termsOfServiceUrl": "https://www.studiabo.it/TerminiPlugin.html",
+  "supportUrl": "https://v5.exportplanning.com/profilo/contatti/",
+  "documentationUrl": "https://v5.exportplanning.com/pages/documenti/",
+  "icon": "./.claude-plugin/icon.png",
+  "keywords": [
+    "export",
+    "commercio estero",
+    "mercati esteri",
+    "internazionalizzazione",
+    "codici doganali",
+    "indicatori paese"
+  ]
+}

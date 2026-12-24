@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "exportplanning": {
+      "type": "http",
+      "url": "https://v5.exportplanning.com/mcp"
+    }
+  }
+}

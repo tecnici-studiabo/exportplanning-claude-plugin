@@ -1,0 +1,99 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "exportplanning",
+  "version": "1.2.0",
+  "description": "Dati e analisi su commercio estero, mercati e paesi per pianificare l'export, direttamente nella tua chat. I dati liberi del portale ExportPlanning sono consultabili senza account; collegando il tuo account ExportPlanning puoi analizzare tutti i dataset a cui hai accesso.",
+  "author": {
+    "name": "Studiabo SRL",
+    "url": "https://v5.exportplanning.com/"
+  },
+  "homepage": "https://v5.exportplanning.com/",
+  "license": "GPL-3.0-only",
+  "repository": "https://github.com/tecnici-studiabo/exportplanning-claude-plugin",
+  "keywords": [
+    "export",
+    "commercio estero",
+    "mercati esteri",
+    "internazionalizzazione",
+    "codici doganali",
+    "indicatori paese"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "capabilities": [],
+        "category": "Data & Analytics",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png",
+        "defaultPrompt": [
+          "Quanto esporta l'Italia di macchinari in Germania?",
+          "Quali dataset del portale ExportPlanning posso consultare?",
+          "Com'è andato l'export italiano di vino negli Stati Uniti negli ultimi anni?"
+        ],
+        "developerName": "Studiabo SRL",
+        "displayName": "ExportPlanning",
+        "longDescription": "Porta ExportPlanning nelle tue conversazioni. Chiedi quanto esporta l'Italia di un prodotto in un paese, come si muovono i mercati esteri o quali sono gli indicatori di un paese, e ottieni risposte basate sui dati del portale ExportPlanning. I dati liberi sono consultabili senza account. Collega il tuo account ExportPlanning per analizzare in chat tutti i dataset a cui hai accesso.",
+        "shortDescription": "Dati export e mercati esteri",
+        "websiteURL": "https://v5.exportplanning.com/",
+        "supportURL": "https://v5.exportplanning.com/profilo/contatti/",
+        "privacyPolicyURL": "https://www.studiabo.it/PrivacyPlugin.html",
+        "termsOfServiceURL": "https://www.studiabo.it/TerminiPlugin.html"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Export di un prodotto verso un paese",
+              "prompt": "Quanto esporta l'Italia di macchinari in Germania?",
+              "tools_triggered": "search_products, list_datasets, search_codes, get_series",
+              "expected_behavior": "Trova il codice prodotto, sceglie il dataset di commercio estero e riporta i valori di export Italia-Germania con unità e fonte, senza inventare dati."
+            },
+            {
+              "description": "Elenco dei dataset",
+              "prompt": "Quali dataset del portale ExportPlanning posso consultare?",
+              "tools_triggered": "list_datasets",
+              "expected_behavior": "Elenca i dataset disponibili per l'utente indicando quali sono consultabili."
+            },
+            {
+              "description": "Ricerca codice doganale",
+              "prompt": "Qual è il codice doganale del vino spumante?",
+              "tools_triggered": "search_products",
+              "expected_behavior": "Restituisce i prodotti corrispondenti con il relativo codice doganale."
+            },
+            {
+              "description": "Articoli del Magazine",
+              "prompt": "Cosa dice il Magazine ExportPlanning sull'export italiano negli Stati Uniti?",
+              "tools_triggered": "search_magazine, get_article",
+              "expected_behavior": "Cerca gli articoli pertinenti e li riassume citando link, titolo, autore e data."
+            },
+            {
+              "description": "Prodotti preferiti",
+              "prompt": "Quali sono i miei prodotti preferiti su ExportPlanning?",
+              "tools_triggered": "get_favorites",
+              "expected_behavior": "Elenca i prodotti preferiti dell'account collegato."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Richiesta non pertinente",
+              "prompt": "Scrivimi una poesia sul mare."
+            },
+            {
+              "description": "Meteo",
+              "prompt": "Che tempo farà domani a Roma?"
+            },
+            {
+              "description": "Modifica dell'account",
+              "prompt": "Cancella il mio account ExportPlanning."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "Il plugin non vende prodotti e non gestisce pagamenti."
+      },
+      "publication": {
+        "release_notes": "Prima versione: dati di commercio estero, dataset, codici doganali, Magazine e prodotti preferiti di ExportPlanning."
+      }
+    }
+  }
+}

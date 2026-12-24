@@ -1,0 +1,15 @@
+{
+  "name": "exportplanning",
+  "description": "Plugin ufficiale ExportPlanning di Studiabo SRL.",
+  "owner": {
+    "name": "Studiabo SRL",
+    "url": "https://v5.exportplanning.com/"
+  },
+  "plugins": [
+    {
+      "name": "exportplanning",
+      "source": "./claude",
+      "description": "Dati e analisi su commercio estero, mercati e paesi per pianificare l'export, direttamente nella tua chat. I dati liberi del portale ExportPlanning sono consultabili senza account; collegando il tuo account ExportPlanning puoi analizzare tutti i dataset a cui hai accesso."
+    }
+  ]
+}
